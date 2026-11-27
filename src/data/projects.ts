@@ -215,6 +215,130 @@ export const projects: Project[] = [
         "A deployed, fully responsive app with authenticated product pages, a live profile editor and a clean history of 8+ readable commits. It strengthened my App Router routing, auth flows and handling of non-Latin numeral systems.",
     },
   },
+  {
+    slug: "salonbook",
+    title: "SalonBook",
+    tagline:
+      "A full-stack salon appointment platform where customers browse services, request bookings and pay with Stripe after the admin confirms.",
+    description:
+      "SalonBook is a two-sided booking platform built as a Next.js client and an Express + MongoDB server. Customers explore services, request a date and time slot, and pay securely once an admin confirms. Admins manage services, review appointments, block customers and read a complete, webhook-driven transaction history.",
+    features: [
+      "Public home page with a salon banner, six active featured services, seven dynamic category tiles, and 'Why Choose SalonBook' / 'How It Works' sections",
+      "Browse page with debounced name search, category filter, price sorting, reset, pagination and all filters synced to URL query params",
+      "Protected service details page with a booking form: date picker, live availability that disables taken slots, an optional message and clear 409 conflict handling",
+      "Better Auth with email/password (uppercase, lowercase and 6+ characters enforced server-side) and Google sign-in; role and isBlocked live in the database, never in the request body",
+      "JWT plugin plus an Express gateway that verifies tokens against the Better Auth JWKS endpoint, re-reads the user from MongoDB on every request and applies role and blocked checks",
+      "Customer dashboard: appointment stats, a table with status and payment badges, a details modal, cancel for pending requests and Pay Now only for confirmed, unpaid appointments",
+      "Admin dashboard: overview statistics, full service CRUD with file-only ImgBB uploads and activate/deactivate, appointment confirm/cancel, customer block/unblock and read-only transactions",
+      "Stripe Checkout in test mode with a verified webhook: paymentStatus becomes 'paid' only inside the webhook, with idempotent transaction upserts and failed-payment handling",
+      "zod .strict() validation everywhere, regex-escaped search, ObjectId validation and a unique partial index that stops two active bookings taking the same date and time slot",
+      "Role-based sidebar dashboards, skeletons, empty and error states with retry, toast feedback, confirmation dialogs, and custom 404, error and 403 pages",
+    ],
+    highlights: [
+      "Verified Stripe webhook",
+      "Three-layer security",
+      "Better Auth + JWT / JWKS",
+      "Role-based dashboards",
+    ],
+    techStack: [
+      "Next.js (App Router)",
+      "React",
+      "TypeScript",
+      "Node.js / Express",
+      "MongoDB / Mongoose",
+      "Better Auth",
+      "JWT (jose + JWKS)",
+      "Stripe Checkout",
+      "ImgBB",
+      "Tailwind CSS / DaisyUI",
+      "react-hook-form + zod",
+      "react-hot-toast",
+      "Vercel",
+    ],
+    liveUrl: "https://forhadsaloon-client.vercel.app",
+    githubLinks: [
+      {
+        label: "GitHub client",
+        url: "https://github.com/forhadcodes/forhadsaloon-client",
+      },
+    ],
+    screenshots: [
+      {
+        src: "/saloon booking/Nav bar and home page.png",
+        alt: "SalonBook home page with sticky navbar, salon banner, headline and Explore Salon Services call to action",
+      },
+      {
+        src: "/saloon booking/services.png",
+        alt: "SalonBook featured services grid with category badges, prices, durations and View Details buttons",
+      },
+      {
+        src: "/saloon booking/Admin Dashboard.png",
+        alt: "SalonBook admin overview showing six statistics cards and the admin sidebar navigation",
+      },
+      {
+        src: "/saloon booking/User appoint dashboard.png",
+        alt: "SalonBook My Appointments table with appointment status, payment status and cancel or pay actions",
+      },
+      {
+        src: "/saloon booking/Transaction.png",
+        alt: "SalonBook admin transactions table with customer, service, amount, Stripe session ID and payment status",
+      },
+      {
+        src: "/saloon booking/user payment page.png",
+        alt: "SalonBook Stripe Checkout payment page for a Gel Manicure appointment in test mode",
+      },
+    ],
+    caseStudy: {
+      problem:
+        "Booking a salon appointment usually means phone calls or DMs, with no clear price, no reliable availability and no safe way to pay once the stylist confirms. Admins also need one place to manage services, customers and payments without trusting the browser to report who the user is.",
+      solution:
+        "SalonBook splits the product into a Next.js client and an Express API over one MongoDB database. Customers browse and request slots; admins confirm or cancel requests; Stripe Checkout handles payment, and only a signature-verified webhook can mark an appointment as paid. Every protected route re-checks the user's role and blocked state against the database.",
+      role: "Built the platform end to end from a detailed specification: the client UI and dashboards, the Express API and data model, auth and JWT verification, Stripe webhook handling, deployment and the QA pass.",
+      techDecisions: [
+        {
+          title: "Two repos, one database",
+          body: "The Next.js app owns Better Auth and the UI; the Express server owns business data and payments. Both connect to the same MongoDB Atlas database, with the server treating the database as the only source of truth for role and blocked state.",
+        },
+        {
+          title: "Three-layer security model",
+          body: "The UI hides controls by role, the Next.js layouts check a fresh session and redirect cross-role visits, and every Express route runs verifyJWT -> loadUser -> role check, so a direct Postman call cannot bypass the interface.",
+        },
+        {
+          title: "Better Auth JWT verified with jose",
+          body: "The client issues short-lived JWTs through the Better Auth jwt plugin; the server verifies them against the client's JWKS endpoint with jose, then re-reads the user from MongoDB before granting access.",
+        },
+        {
+          title: "Payment written only by the webhook",
+          body: "The create-checkout-session endpoint takes the price from the database and never accepts payment status from the client. Only checkout.session.completed with a valid Stripe signature and matching amount, currency and customer can set paymentStatus to paid, using idempotent upserts so replays never duplicate a transaction.",
+        },
+      ],
+      challenges: [
+        {
+          title: "Trusting identity across two apps",
+          difficulty:
+            "The API can be called directly, so any role or blocked flag sent by a browser — or any value cached in a token — could be forged to reach admin routes.",
+          solution:
+            "My approach was to make the database authoritative: verify the JWT against the JWKS endpoint, load the user again on each request, read role and isBlocked from MongoDB, and mount all admin routers behind auth + adminOnly so no handler can accidentally skip the guard.",
+        },
+        {
+          title: "Preventing double bookings",
+          difficulty:
+            "Two customers could request the same date and time slot, and the salon rule is one active appointment per slot — cancelled bookings must free it again.",
+          solution:
+            "I added a unique partial index on date + time slot for pending and confirmed appointments, plus a friendly pre-check in the route so a conflict returns a clear 409 and the booking form disables already-taken slots.",
+        },
+        {
+          title: "Making payments safe under retries",
+          difficulty:
+            "Stripe can replay webhook events, and a client-side success redirect is not proof that money arrived — marking a payment paid on redirect would be both unsafe and easy to fake.",
+          solution:
+            "My approach was to register the webhook before express.json() with the raw body, verify the signature, validate amount, currency and customer metadata, then upsert the transaction by stripeSessionId and update paymentStatus only when it is still unpaid. The success page only polls a read-only status endpoint.",
+        },
+      ],
+      outcome:
+        "A complete booking flow: customers browse, request, get confirmed and pay; admins manage the whole system from role-specific dashboards. It sharpened my understanding of cross-service auth, database-level consistency rules and webhook-driven payment state.",
+    },
+  },
 ];
 
 export function getProject(slug: string) {

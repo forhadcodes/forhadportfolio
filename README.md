@@ -110,3 +110,37 @@ Until it is configured, the form shows a friendly error and the page still offer
 - [ ] Mobile view tested (375px, 768px, 1280px+)
 - [ ] Lighthouse run (target 90+ on all four scores)
 - [ ] Pinned repos on GitHub, portfolio link added to LinkedIn
+
+1.     SalonBook – Salon Appointment Booking Platform:
+Live Link: https://forhadsaloon-client.vercel.app 
+Client GitHub: https://github.com/forhadcodes/forhadsaloon-client.git
+Server GitHub: https://github.com/forhadcodes/forhadsaloon-server.git 
+Role: Full-Stack Developer
+	Built a full-stack salon appointment booking platform featuring service browsing with category filters, price sorting, real-time time-slot availability, and double-booking prevention. [1]
+	Implemented role-based dashboards for customers and admins with Better Auth (Email/Password & Google OAuth), JWT verification middleware, user block controls, and ImgBB service image uploads. [1]
+	Integrated Stripe Checkout with verified webhook signature handling to securely process USD payments and record idempotent transaction histories.
+Tech Stack: Next.js (App Router), React, TypeScript, Tailwind CSS, DaisyUI, Node.js, Express.js, MongoDB (Mongoose), Better Auth and Stripe
+
+2.    StudioSpace – Peer-to-Peer Creative Workspace & Studio Marketplace: 
+Live Link: https://studiospace-client-beta-olive.vercel.app 
+Client Github: https://github.com/forhadcodes/studiospace.git 
+Server Github: https://github.com/forhadcodes/studiospace-server.git
+
+Role: Full-Stack Developer
+
+	Built a full-stack studio booking marketplace with multi-criteria filtering (category, price, sorting), full listing CRUD, and saved wishlists.
+	Engineered a reservation system with server-side time-overlap validation to prevent double-bookings and downloadable PDF invoices for confirmed bookings.
+	Implemented secure authentication using BetterAuth (Email/Password & Google OAuth) with HTTP Only JWT cookies protecting private API routes.
+Tech Stack: Next.js (App Router), React, TypeScript, Tailwind CSS, shadcn/ui, MongoDB, BetterAuth and JWT
+
+3.     BazarDor – Daily Commodity Market Price Tracker: 
+Live Link: https://bazar-dor-nine-smoky.vercel.app 
+GitHub: https://github.com/forhadcodes/bazar-dor.git 
+
+Role: Full-Stack Developer
+
+	Built a localized daily commodity tracker featuring an infinite live price marquee and automated market trend analysis separating top daily price risers and fallers.
+	Developed category-based filtering and custom numeric sorting logic alongside protected product detail pages with bazaar-by-bazaar min, max, and average price comparisons.
+	Implemented multi-provider authentication (Email/Password, Google, and GitHub) using BetterAuth with protected route redirections and live user profile management.
+Tech Stack: Next.js (App Router), React, TypeScript, Tailwind CSS, DaisyUI, BetterAuth
+
