@@ -1,6 +1,6 @@
 import { Container } from "@/components/ui/Container";
 import { SocialLinks } from "@/components/ui/SocialLinks";
-import { profile } from "@/data/profile";
+import { mailtoUrl, profile } from "@/data/profile";
 
 export function Footer() {
   return (
@@ -9,6 +9,15 @@ export function Footer() {
         <div className="text-center text-sm text-muted sm:text-left">
           <p>
             © {new Date().getFullYear()} {profile.name}. All rights reserved.
+          </p>
+          <p className="mt-1">
+            Email:{" "}
+            <a
+              href={mailtoUrl}
+              className="font-medium text-primary-text underline underline-offset-4 transition-colors hover:text-primary"
+            >
+              {profile.contact.email}
+            </a>
           </p>
           <p className="mt-1">
             Built with Next.js, Tailwind CSS and Framer Motion.

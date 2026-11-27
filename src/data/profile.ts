@@ -83,3 +83,4 @@ export const profile = {
 
 export const whatsappUrl = `https://wa.me/${profile.contact.whatsappNumber}`;
 export const mailtoUrl = `mailto:${profile.contact.email}`;
+export const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${profile.contact.email}`;

@@ -1,13 +1,13 @@
 import { FaGithub, FaLinkedinIn, FaWhatsapp } from "react-icons/fa6";
 import { LuMail } from "react-icons/lu";
-import { mailtoUrl, profile, whatsappUrl } from "@/data/profile";
+import { gmailUrl, profile, whatsappUrl } from "@/data/profile";
 import { cn } from "@/lib/utils";
 
 const links = [
   { label: "GitHub", href: profile.contact.github, Icon: FaGithub, external: true },
   { label: "LinkedIn", href: profile.contact.linkedin, Icon: FaLinkedinIn, external: true },
   { label: "WhatsApp", href: whatsappUrl, Icon: FaWhatsapp, external: true },
-  { label: "Email", href: mailtoUrl, Icon: LuMail, external: false },
+  { label: "Email", href: gmailUrl, Icon: LuMail, external: true },
 ];
 
 export function SocialLinks({ className }: { className?: string }) {
